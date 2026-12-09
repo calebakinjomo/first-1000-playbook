@@ -21,6 +21,8 @@ ENTRY = (
 
 
 def main():
+    if not ENTRY.strip() or len(ENTRY) > 900:
+        raise ValueError("ENTRY must be 1-900 non-whitespace chars")
     out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
